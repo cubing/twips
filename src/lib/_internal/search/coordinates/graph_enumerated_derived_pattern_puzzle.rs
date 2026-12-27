@@ -99,7 +99,7 @@ where
     pub fn new(
         puzzle: TSourcePuzzle,
         pattern_deriver: TPatternDeriver,
-        start_pattern: <TSourcePuzzle as SemiGroupActionPuzzle>::Pattern,
+        start_patterns: Vec<<TSourcePuzzle as SemiGroupActionPuzzle>::Pattern>,
         generator_moves: Vec<Move>,
     ) -> Self {
         let search_generators =
@@ -108,7 +108,22 @@ where
             );
 
         let mut fringe = VecDeque::<(TSourcePuzzle::Pattern, Depth)>::new();
-        fringe.push_back((start_pattern, Depth(0)));
+        for pattern in start_patterns{
+            fringe.push_back((pattern, Depth(0)));
+        }
+
+        //Check for duplicates in start_patterns
+        {
+            let mut starting_indices = vec![];
+            for (pattern, _depth) in fringe.iter(){
+                let index = pattern_deriver.derive_pattern(&pattern).expect("starting pattern cannot be derived with provided PatternDeriver");
+                if starting_indices.contains(&index){
+                    eprintln!("GraphEnumeratedDerivedPatternPuzzle was seeded with duplicate starting states");
+                }
+                starting_indices.push(index);
+            }
+        }
+
 
         let mut index_to_derived_pattern =
             IndexedVec::<DerivedPatternIndex<Self>, TPatternDeriver::DerivedPattern>::default();

@@ -85,7 +85,7 @@ impl Default for Square1ScrambleFinder {
         > = Square1Phase1Puzzle::new(
             kpuzzle.clone(),
             square1_phase1_pattern_deriver,
-            kpuzzle.default_pattern(),
+            vec![kpuzzle.default_pattern()],
             generator_moves.clone(),
         );
 
