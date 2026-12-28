@@ -117,8 +117,7 @@ where
             for pattern in start_patterns {
                 let index = pattern_deriver.derive_pattern(&pattern).expect("One of the starting patterns cannot be derived with provided `PatternDeriver`.");
                 if !starting_indices.insert(index){
-                    eprintln!("GraphEnumeratedDerivedPatternPuzzle was seeded with duplicate starting states");
-                    continue;
+                    panic!("Duplicate starting states provided");
                 }
                 fringe.push_back((pattern, Depth(0)));
             }
