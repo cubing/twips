@@ -115,7 +115,7 @@ where
 
             let mut starting_indices = HashSet::new();
             for pattern in start_patterns {
-                let index = pattern_deriver.derive_pattern(&pattern).expect("starting pattern cannot be derived with provided PatternDeriver");
+                let index = pattern_deriver.derive_pattern(&pattern).expect("One of the starting patterns cannot be derived with provided `PatternDeriver`.");
                 if !starting_indices.insert(index){
                     eprintln!("GraphEnumeratedDerivedPatternPuzzle was seeded with duplicate starting states");
                     continue;
