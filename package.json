@@ -19,7 +19,7 @@
     "@optique/core": "^0.8.1",
     "@optique/run": "^0.8.1",
     "@types/bun": "^1.5.0",
-    "@types/node": "^25.6.0",
+    "@types/node": "^26.6.12",
     "@typescript/native-preview": "^7.0.0-dev.20260512.1",
     "barely-a-dev-server": "^0.8.1",
     "bun-dx": "^0.1.3",
