@@ -29,7 +29,7 @@ const {
   },
 );
 
-const derivedScramble = ffi_derive_scramble_for_event(
+const scramble = ffi_derive_scramble_for_event(
   new TextEncoder().encode(
     "67002dfc95e6d4288f418fbaa9150aa65b239fd5581f2d067d0293b9321a8b67",
   ),
@@ -37,7 +37,10 @@ const derivedScramble = ffi_derive_scramble_for_event(
     "EBNLEND@MABLNHJFHGFEKFIA@DNBKABHHNANA@FD@KKADJAKNFCIJNJGIFCBLEDF/scrambles/333/r1/g1/a1/333/sub1",
   ),
   new TextEncoder().encode("333"),
-).toString();
+);
+assert.ok(scramble);
+
+const derivedScramble = scramble.toString();
 const SOLUTION = new Alg(
   "R F U D' R L2 D' L B U' B2 D L2 U R2 B2 R2 U2 F2 U' B2",
 );
