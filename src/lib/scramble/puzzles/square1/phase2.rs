@@ -411,7 +411,7 @@ impl Square1Phase2Puzzle {
             GraphEnumeratedDerivedPatternPuzzle::<KPuzzle, Phase2ShapePatternDeriver>::new(
                 kpuzzle.clone(),
                 phase2_shape_pattern_deriver,
-                start_pattern,
+                vec![start_pattern],
                 full_generator_moves,
             )
         };
@@ -426,7 +426,7 @@ impl Square1Phase2Puzzle {
             GraphEnumeratedDerivedPatternPuzzle::<KPuzzle, Square0EquatorlessPatternDeriver>::new(
                 kpuzzle.clone(),
                 square0_equatorless_pattern_deriver,
-                kpuzzle.default_pattern(),
+                vec![kpuzzle.default_pattern()],
                 reduced_generator_moves,
             )
         };

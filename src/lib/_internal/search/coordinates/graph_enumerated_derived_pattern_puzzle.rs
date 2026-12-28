@@ -1,5 +1,5 @@
 use std::{
-    collections::{HashMap, VecDeque},
+    collections::{HashMap, HashSet, VecDeque},
     fmt::Debug,
     hash::Hash,
     marker::PhantomData,
@@ -99,7 +99,7 @@ where
     pub fn new(
         puzzle: TSourcePuzzle,
         pattern_deriver: TPatternDeriver,
-        start_pattern: <TSourcePuzzle as SemiGroupActionPuzzle>::Pattern,
+        start_patterns: Vec<<TSourcePuzzle as SemiGroupActionPuzzle>::Pattern>,
         generator_moves: Vec<Move>,
     ) -> Self {
         let search_generators =
@@ -108,7 +108,22 @@ where
             );
 
         let mut fringe = VecDeque::<(TSourcePuzzle::Pattern, Depth)>::new();
-        fringe.push_back((start_pattern, Depth(0)));
+
+        // Build fringe while checking for duplicate starting states.
+        {
+            if start_patterns.is_empty() {
+                panic!("`GraphEnumeratedDerivedPatternPuzzle` must be seeded with at least one starting state");
+            }
+
+            let mut starting_indices = HashSet::new();
+            for pattern in start_patterns {
+                let index = pattern_deriver.derive_pattern(&pattern).expect("One of the starting patterns cannot be derived with provided `PatternDeriver`.");
+                if !starting_indices.insert(index) {
+                    panic!("Duplicate starting states provided");
+                }
+                fringe.push_back((pattern, Depth(0)));
+            }
+        }
 
         let mut index_to_derived_pattern =
             IndexedVec::<DerivedPatternIndex<Self>, TPatternDeriver::DerivedPattern>::default();
