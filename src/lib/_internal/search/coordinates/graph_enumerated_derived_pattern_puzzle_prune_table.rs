@@ -1,4 +1,4 @@
-use std::{hash::Hash, marker::PhantomData};
+use std::hash::Hash;
 
 use crate::_internal::{
     puzzle_traits::puzzle_traits::SemiGroupActionPuzzle,
@@ -18,7 +18,6 @@ pub struct GraphEnumeratedDerivedPatternPuzzlePruneTable<
 {
     // TODO: store just the prune table here
     puzzle: GraphEnumeratedDerivedPatternPuzzle<TSourcePuzzle, TPatternDeriver>,
-    phantom_data: PhantomData<TPatternDeriver>,
 }
 
 impl<TSourcePuzzle: SemiGroupActionPuzzle, TPatternDeriver: PatternDeriver<TSourcePuzzle>>
@@ -29,10 +28,7 @@ where
     pub fn new(
         puzzle: GraphEnumeratedDerivedPatternPuzzle<TSourcePuzzle, TPatternDeriver>,
     ) -> Self {
-        Self {
-            puzzle,
-            phantom_data: PhantomData,
-        }
+        Self { puzzle }
     }
 }
 
