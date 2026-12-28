@@ -1,5 +1,5 @@
 use std::{
-    collections::{HashMap, VecDeque, HashSet},
+    collections::{HashMap, HashSet, VecDeque},
     fmt::Debug,
     hash::Hash,
     marker::PhantomData,
@@ -111,12 +111,14 @@ where
 
         // Build fringe while checking for duplicate starting states.
         {
-            if start_patterns.is_empty() {panic!("`GraphEnumeratedDerivedPatternPuzzle` must be seeded with at least one starting state");}
+            if start_patterns.is_empty() {
+                panic!("`GraphEnumeratedDerivedPatternPuzzle` must be seeded with at least one starting state");
+            }
 
             let mut starting_indices = HashSet::new();
             for pattern in start_patterns {
                 let index = pattern_deriver.derive_pattern(&pattern).expect("One of the starting patterns cannot be derived with provided `PatternDeriver`.");
-                if !starting_indices.insert(index){
+                if !starting_indices.insert(index) {
                     panic!("Duplicate starting states provided");
                 }
                 fringe.push_back((pattern, Depth(0)));
