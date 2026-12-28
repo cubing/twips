@@ -109,9 +109,9 @@ where
 
         let mut fringe = VecDeque::<(TSourcePuzzle::Pattern, Depth)>::new();
 
-        //Build fringe while checking for duplicate starting states
+        // Build fringe while checking for duplicate starting states.
         {
-            if start_patterns.len() == 0 {panic!("`GraphEnumeratedDerivedPatternPuzzle` must be seeded with at least one starting state");}
+            if start_patterns.is_empty() {panic!("`GraphEnumeratedDerivedPatternPuzzle` must be seeded with at least one starting state");}
 
             let mut starting_indices = HashSet::new();
             for pattern in start_patterns {
