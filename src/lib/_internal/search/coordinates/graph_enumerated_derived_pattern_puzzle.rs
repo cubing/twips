@@ -111,7 +111,7 @@ where
 
         //Build fringe while checking for duplicate starting states
         {
-            if start_patterns.len() == 0 {panic!("GraphEnumeratedDerivedPatternPuzzle must be seeded with at least one starting state");}
+            if start_patterns.len() == 0 {panic!("`GraphEnumeratedDerivedPatternPuzzle` must be seeded with at least one starting state");}
 
             let mut starting_indices = HashSet::new();
             for pattern in start_patterns {
