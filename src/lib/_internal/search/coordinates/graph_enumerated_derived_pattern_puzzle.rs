@@ -99,7 +99,7 @@ where
     pub fn new(
         puzzle: TSourcePuzzle,
         pattern_deriver: TPatternDeriver,
-        start_patterns: Vec<<TSourcePuzzle as SemiGroupActionPuzzle>::Pattern>,
+        start_patterns: Vec<TSourcePuzzle::Pattern>,
         generator_moves: Vec<Move>,
     ) -> Self {
         let search_generators =
