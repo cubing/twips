@@ -16,7 +16,8 @@ test: \
 	test-rust \
 	test-rust-ffi \
 	benchmark-rust \
-	test-scripts
+	test-scripts \
+	test-json-schemas
 
 .PHONY: test-warning
 test-warning:
@@ -25,6 +26,10 @@ test-warning:
 .PHONY: test-scripts
 test-scripts: setup-js
 	bun run -- 'script/cubing-def.ts' 2x2x2
+
+.PHONY: test-json-schemas
+test-json-schemas: setup-js
+	bun run ./script/validate-json-schemas.ts
 
 RM_RF = bun -e 'process.argv.slice(1).map(p => process.getBuiltinModule("node:fs").rmSync(p, {recursive: true, force: true, maxRetries: 5}))' --
 
@@ -191,7 +196,11 @@ setup-js-deps: check-engine-versions
 	bun install --frozen-lockfile
 
 .PHONY: lint-js
-lint-js: lint-js-biome lint-js-tsc lint-import-restrictions
+lint-js: lint-js-biome lint-js-tsc lint-import-restrictions lint-json-schemas
+
+.PHONY: lint-json-schemas
+lint-json-schemas: setup-js
+	bun run ./script/validate-json-schemas.ts
 
 .PHONY: lint-js-biome
 lint-js-biome: setup-js
