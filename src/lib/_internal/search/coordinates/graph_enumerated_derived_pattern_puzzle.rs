@@ -316,7 +316,7 @@ where
         into_pattern: &mut Self::Pattern,
     ) -> bool {
         // TODO: is it worth avoiding an implicit clone here vs. calling `self.pattern_apply_transformation(…)`?
-        let Some(pattern) = &self.data.move_application_table[*pattern][*transformation_to_apply]
+        let Some(pattern) = &self.pattern_apply_transformation(pattern, transformation_to_apply)
         else {
             return false;
         };
