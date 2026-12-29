@@ -13,7 +13,7 @@
     "cubing": ">=0.61.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.7",
+    "@biomejs/biome": "^2.6.12",
     "@cubing/dev-config": ">=0.12.4",
     "@lgarron-bin/repo": ">=0.15.0",
     "@optique/core": "^0.8.1",
