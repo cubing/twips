@@ -152,6 +152,9 @@ where
             derived_pattern_to_index.insert(lookup_pattern, index);
             exact_prune_table.push(depth);
 
+            debug_assert_eq!(index_to_derived_pattern.len(), index.0 + 1);
+            debug_assert_eq!(exact_prune_table.len(), index.0 + 1);
+
             for move_transformation_info in &search_generators.flat.0 {
                 let Some(new_pattern) = puzzle.pattern_apply_transformation(
                     &representative_pattern,
