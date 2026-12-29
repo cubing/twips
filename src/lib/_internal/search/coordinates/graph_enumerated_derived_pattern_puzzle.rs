@@ -147,9 +147,9 @@ where
                 continue;
             }
 
-            let index = index_to_derived_pattern.len();
+            let index = DerivedPatternIndex::from(index_to_derived_pattern.len());
             index_to_derived_pattern.push(lookup_pattern.clone());
-            derived_pattern_to_index.insert(lookup_pattern, DerivedPatternIndex::from(index));
+            derived_pattern_to_index.insert(lookup_pattern, index);
             exact_prune_table.push(depth);
 
             for move_transformation_info in &search_generators.flat.0 {
