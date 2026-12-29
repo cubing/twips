@@ -104,7 +104,7 @@ where
     ) -> Self {
         let search_generators =
             SearchGenerators::try_new(&puzzle, generator_moves, Default::default()).expect(
-                "Couldn't build SearchGenerators while building DerivedPatternPuzzlePuzzle",
+                "Couldn't build SearchGenerators while building `DerivedPatternPuzzlePuzzle`.",
             );
 
         let mut fringe = VecDeque::<(TSourcePuzzle::Pattern, Depth)>::new();
@@ -112,14 +112,14 @@ where
         // Build fringe while checking for duplicate starting states.
         {
             if start_patterns.is_empty() {
-                panic!("`GraphEnumeratedDerivedPatternPuzzle` must be seeded with at least one starting state");
+                panic!("`GraphEnumeratedDerivedPatternPuzzle` must be construct with at least one start pattern.");
             }
 
             let mut starting_indices = HashSet::new();
             for pattern in start_patterns {
                 let index = pattern_deriver.derive_pattern(&pattern).expect("One of the starting patterns cannot be derived with provided `PatternDeriver`.");
                 if !starting_indices.insert(index) {
-                    panic!("Duplicate starting states provided");
+                    panic!("Duplicate starting states provided.");
                 }
                 fringe.push_back((pattern, Depth(0)));
             }
